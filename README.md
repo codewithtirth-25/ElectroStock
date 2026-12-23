@@ -1,75 +1,267 @@
-# ElectroStock – Shop Management System
+⚡ ElectroStock – Shop Management System
 
-A starter full-stack inventory management application for electrical shops.
+ElectroStock is a full-stack inventory and shop management application developed specifically for electrical shops. It provides a centralized platform to manage products, inventory, suppliers, staff, and daily shop operations.
 
-## Stack
-- Java 21, Spring Boot 3.4, Spring Security, JWT, Spring Data JPA
+The system is designed to simplify inventory management, improve stock tracking across multiple storage locations, and provide secure access to different users through JWT-based authentication and role-based authorization.
+
+---
+
+🚀 Features
+
+📦 1. Product Management
+
+- Add, update, delete, and view electrical products.
+- Maintain product details, pricing, and specifications.
+- Organize and manage product records efficiently.
+
+📊 2. Inventory & Stock Management
+
+- Track available product quantities.
+- Manage stock across multiple locations, including shops and godowns.
+- Monitor inventory levels and stock availability.
+- Maintain organized inventory records.
+
+🏭 3. Supplier Management
+
+- Add, update, and manage supplier information.
+- Maintain supplier contact details.
+- Organize supplier-related records.
+
+🔐 4. Authentication & Authorization
+
+- Secure authentication using JSON Web Tokens (JWT).
+- Role-Based Access Control (RBAC).
+- Separate access permissions for shop owners and staff.
+- Protected frontend routes and backend REST APIs.
+
+👥 5. Staff & Attendance Management
+
+- Manage staff records.
+- Track employee attendance.
+- Maintain attendance history.
+- Organize staff-related information.
+
+📈 6. Reports & Analytics
+
+- Generate inventory reports.
+- Monitor stock availability.
+- Access organized business and operational information.
+- Support better inventory management decisions.
+
+---
+
+🛠️ Technology Stack
+
+Technology| Purpose
+Java| Backend programming
+Spring Boot| Backend framework
+React.js| Frontend development
+PostgreSQL| Relational database
+Spring Security| Security and authorization
+JWT| Token-based authentication
+REST APIs| Frontend-backend communication
+Maven| Backend dependency management
+npm| Frontend package management
+
+---
+
+🏗️ System Architecture
+
+ElectroStock follows a client-server architecture with a React.js frontend communicating with a Spring Boot backend through RESTful APIs.
+
+              CLIENT LAYER
+             React.js Frontend
+                    |
+                    |
+              REST APIs
+                    |
+                    |
+             BACKEND LAYER
+              Spring Boot
+                    |
+           Spring Security + JWT
+                    |
+             Business Logic
+                    |
+                    |
+             DATABASE LAYER
+                PostgreSQL
+
+---
+
+👥 User Roles
+
+👑 Shop Owner
+
+- Manage products and inventory.
+- Manage suppliers and stock records.
+- Monitor stock across shops and godowns.
+- Manage staff and access permissions.
+- Access reports and business information.
+- Monitor staff attendance.
+
+👤 Staff
+
+- Access authorized application features.
+- View and manage permitted product records.
+- Perform authorized inventory operations.
+- Access assigned attendance functionality.
+
+---
+
+🗄️ Database Management
+
+Database: PostgreSQL
+
+The database manages the following information:
+
+- User accounts and roles.
+- Product information.
+- Inventory and stock records.
+- Shop and godown locations.
+- Supplier details.
+- Staff information.
+- Attendance records.
+- Reporting-related data.
+
+---
+
+📁 Project Structure
+
+ElectroStock/
+│
+├── backend/
+│   ├── src/
+│   │   └── main/
+│   │       ├── java/
+│   │       │   └── ...
+│   │       └── resources/
+│   └── pom.xml
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   └── assets/
+│   └── package.json
+│
+├── database/
+│   └── schema.sql
+│
+├── screenshots/
+│
+└── README.md
+
+Note: Update the directory structure to reflect the actual repository.
+
+---
+
+⚙️ Installation & Setup
+
+Prerequisites
+
+Install the following before running the application:
+
+- Java JDK
+- Maven
+- Node.js and npm
 - PostgreSQL
-- React + Vite
+- Git
 
-## Features included
-- JWT login and role-based access (`OWNER`, `STAFF`)
-- Product CRUD
-- Shop and godown stock quantities
-- Supplier, billing date, stock-arrived date, warranty and guarantee fields
-- Product search/listing
-- Owner can create staff accounts (`POST /api/users`)
-- Basic stock summary dashboard
-- Attendance API foundation (staff can view their own records; owner can view all)
+1. Clone the Repository
 
-This is a working MVP foundation, not a production-audited commercial system. Before real deployment, add password reset, refresh-token rotation, audit logs, backups, rate limiting, tests, HTTPS, and stronger validation.
+git clone https://github.com/your-username/ElectroStock.git
 
-## 1. Prerequisites
-- JDK 21
-- Node.js LTS + npm
-- PostgreSQL
+2. Navigate to the Project Directory
 
-## 2. Create database
-In PostgreSQL, create a database named `electrostock`:
-```sql
-CREATE DATABASE electrostock;
-```
+cd ElectroStock
 
-## 3. Configure backend
-Copy `backend/src/main/resources/application-example.properties` to `application.properties`, then set your PostgreSQL username/password and a long random JWT secret (at least 32 characters).
+3. Backend Setup
 
-Run:
-```bash
+Navigate to the backend directory:
+
 cd backend
-mvn spring-boot:run
-```
-Backend runs at `http://localhost:8080`.
 
-On first start, the app creates an owner account only if `APP_OWNER_EMAIL` and `APP_OWNER_PASSWORD` are set in the environment. Set them before starting:
-- Windows PowerShell:
-```powershell
-$env:APP_OWNER_EMAIL="owner@example.com"
-$env:APP_OWNER_PASSWORD="ChangeThisPassword123!"
-mvn spring-boot:run
-```
-Change this password immediately after setup. Do not commit real credentials.
+Build the project:
 
-## 4. Run frontend
-In another terminal:
-```bash
+mvn clean install
+
+Run the Spring Boot application:
+
+mvn spring-boot:run
+
+4. Frontend Setup
+
+Open another terminal and navigate to the frontend directory:
+
 cd frontend
+
+Install dependencies:
+
 npm install
+
+Start the React application:
+
 npm run dev
-```
-Open the URL printed by Vite (usually `http://localhost:5173`).
 
-## 5. GitHub upload
-From the project root:
-```bash
-git init
-git add .
-git commit -m "Initial ElectroStock project"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/ElectroStock.git
-git push -u origin main
-```
+5. Database Configuration
 
-## Important
-- Never commit `application.properties`, `.env`, passwords, JWT secrets, database dumps, `node_modules`, or `target`.
-- The frontend expects the backend at `http://localhost:8080`.
-- This repository does not include real customer/shop data.
+Create a PostgreSQL database named "electrostock".
+
+Configure the database connection in "application.properties":
+
+spring.datasource.url=jdbc:postgresql://localhost:5432/electrostock
+spring.datasource.username=your_username
+spring.datasource.password=your_password
+
+spring.jpa.hibernate.ddl-auto=update
+
+Important: Configure credentials and JWT secrets using environment variables. Never expose sensitive credentials in a public repository.
+
+---
+
+🔒 Security Implementation
+
+ElectroStock uses:
+
+- JWT-based user authentication.
+- Role-based access control.
+- Spring Security integration.
+- Protected REST API endpoints.
+- Authorized access to owner and staff functionalities.
+
+---
+
+📸 Application Screenshots
+
+Screenshots of the application interface can be added here to demonstrate the implemented features.
+
+---
+
+💡 Key Highlights
+
+- Full-stack application using Java and React.js.
+- Secure authentication and role-based authorization.
+- Centralized electrical shop inventory management.
+- Multi-location stock tracking across shops and godowns.
+- Supplier and staff management.
+- Attendance tracking and reporting capabilities.
+- PostgreSQL-based relational data management.
+
+---
+
+👨‍💻 Developer
+
+Project Name: ElectroStock – Shop Management System
+
+Developed by: Your Name
+
+Technology Stack: Java | Spring Boot | React.js | PostgreSQL | JWT
+
+---
+
+📄 License
+
+This project is available for educational and demonstration purposes. Add an appropriate open-source license if you intend to distribute it under specific reuse permissions.
