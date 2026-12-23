@@ -91,7 +91,7 @@ ElectroStock follows a client-server architecture with a React.js frontend commu
 
 👥 User Roles
 
-👑 Shop Owner
+👤 Shop Owner
 
 - Manage products and inventory.
 - Manage suppliers and stock records.
@@ -256,7 +256,7 @@ Screenshots of the application interface can be added here to demonstrate the im
 
 Project Name: ElectroStock – Shop Management System
 
-Developed by: Your Name
+Developed by : Tirth Patel
 
 Technology Stack: Java | Spring Boot | React.js | PostgreSQL | JWT
 
